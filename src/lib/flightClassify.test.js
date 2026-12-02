@@ -26,6 +26,8 @@ test("airline codes need a flight number after them", () => {
     FE609: "Flair Airlines",
     GT322: "Private charter",
     DOW890: "Best Jets International",
+    IMJ123: "International Jet Management",
+    IJM456: "International Jet Management",
     AB3187: "ABX Air",
     QX2104: "Horizon Air",
     XAA1154: "American Airlines",

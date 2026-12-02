@@ -28,7 +28,7 @@ importers:
         version: 3.7.3
       '@astrojs/tailwind':
         specifier: ^5.1.2
-        version: 5.1.5(astro@7.4.7(@types/node@22.20.5)(@upstash/redis@1.38.3)(@vercel/blob@2.8.2)(@vercel/functions@3.10.5)(esbuild@0.28.2)(ioredis@5.11.1)(jiti@1.21.7)(tsx@4.21.0)(yaml@2.9.1))
+        version: 5.1.5(astro@7.4.7(@types/node@22.20.5)(@upstash/redis@1.38.3)(@vercel/blob@2.8.2)(@vercel/functions@3.10.5)(esbuild@0.28.2)(ioredis@5.11.1)(jiti@1.21.7)(tsx@4.21.0)(yaml@2.9.1))(tailwindcss@3.4.19(tsx@4.21.0)(yaml@2.9.1))
       '@astrojs/vercel':
         specifier: ^11.0.16
         version: 11.0.16(astro@7.4.7(@types/node@22.20.5)(@upstash/redis@1.38.3)(@vercel/blob@2.8.2)(@vercel/functions@3.10.5)(esbuild@0.28.2)(ioredis@5.11.1)(jiti@1.21.7)(tsx@4.21.0)(yaml@2.9.1))(react@18.3.1)(rollup@4.63.1)
@@ -80,7 +80,7 @@ importers:
     devDependencies:
       '@tailwindcss/typography':
         specifier: ^0.5.10
-        version: 0.5.20
+        version: 0.5.20(tailwindcss@3.4.19(tsx@4.21.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.5
@@ -3267,8 +3267,8 @@ packages:
     engines: {node: '>=14.0.0'}
     hasBin: true
 
-  tar@7.5.22:
-    resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   thenify-all@1.6.0:
@@ -3856,12 +3856,13 @@ snapshots:
       stream-replace-string: 2.0.0
       zod: 4.6.7
 
-  '@astrojs/tailwind@5.1.5(astro@7.4.7(@types/node@22.20.5)(@upstash/redis@1.38.3)(@vercel/blob@2.8.2)(@vercel/functions@3.10.5)(esbuild@0.28.2)(ioredis@5.11.1)(jiti@1.21.7)(tsx@4.21.0)(yaml@2.9.1))':
+  '@astrojs/tailwind@5.1.5(astro@7.4.7(@types/node@22.20.5)(@upstash/redis@1.38.3)(@vercel/blob@2.8.2)(@vercel/functions@3.10.5)(esbuild@0.28.2)(ioredis@5.11.1)(jiti@1.21.7)(tsx@4.21.0)(yaml@2.9.1))(tailwindcss@3.4.19(tsx@4.21.0)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.7(@types/node@22.20.5)(@upstash/redis@1.38.3)(@vercel/blob@2.8.2)(@vercel/functions@3.10.5)(esbuild@0.28.2)(ioredis@5.11.1)(jiti@1.21.7)(tsx@4.21.0)(yaml@2.9.1)
       autoprefixer: 10.5.4(postcss@8.5.26)
       postcss: 8.5.26
       postcss-load-config: 4.0.2(postcss@8.5.26)
+      tailwindcss: 3.4.19(tsx@4.21.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - ts-node
 
@@ -4477,7 +4478,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.5
-      tar: 7.5.22
+      tar: 7.5.24
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -4782,9 +4783,10 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.0.2': {}
 
-  '@tailwindcss/typography@0.5.20':
+  '@tailwindcss/typography@0.5.20(tailwindcss@3.4.19(tsx@4.21.0)(yaml@2.9.1))':
     dependencies:
       postcss-selector-parser: 6.0.10
+      tailwindcss: 3.4.19(tsx@4.21.0)(yaml@2.9.1)
 
   '@tybys/wasm-util@0.10.3':
     dependencies:
@@ -7162,7 +7164,7 @@ snapshots:
       - tsx
       - yaml
 
-  tar@7.5.22:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0

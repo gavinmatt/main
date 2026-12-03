@@ -22,6 +22,9 @@ const MAX_PLAUSIBLE_KT = 800;
 // No civil aircraft is certified above 51,000 ft (the top business jets); only military
 // and research planes go higher.
 const MAX_CIVIL_FT = 51_000;
+// Lower ceilings by the size the transponder reports. Light aircraft (under 15,500 lb)
+// top out with the Citation CJ3 at 45,000 ft; helicopters stay far below that.
+const CATEGORY_CEILING_FT: Record<string, number> = { A1: 45_000, A7: 25_000 };
 // Each plane's altitude and speed in the previous post. A record needs two posts in a
 // row that agree, because a bad decode is a one-off spike.
 const LAST_READINGS_KEY = "records:last";
@@ -108,7 +111,7 @@ function trustedAltitude(f: any, prev: Reading | undefined, now: number) {
   // move both; this only catches a GPS reading that's off on its own.
   if (Math.abs(f.alt_baro - f.alt_geom) > 3000) return null;
   const ceiling = militaryBranch(f) || isResearch(f) ? MAX_PLAUSIBLE_FT : MAX_CIVIL_FT;
-  if (f.alt_baro > ceiling) return null;
+  if (f.alt_baro > Math.min(ceiling, CATEGORY_CEILING_FT[f.category] ?? ceiling)) return null;
   return steady(f.alt_baro, prev?.[0], prev?.[2], now, MAX_ALT_CHANGE_FT) ? f.alt_baro : null;
 }
 
@@ -142,8 +145,8 @@ async function readRecords(key: string): Promise<any[]> {
 }
 
 // Keeps each plane's best reading of one measure, then the top ten planes by it.
-async function updateRecords(key: string, aircraft: any[], measure: (f: any) => number | null, extra: (f: any) => object, now: number) {
-  const records = await readRecords(key);
+async function updateRecords(key: string, aircraft: any[], measure: (f: any) => number | null, extra: (f: any) => object, now: number, keep: (r: any) => boolean = () => true) {
+  const records = (await readRecords(key)).filter(keep);
   const byHex = new Map<string, any>(records.map((r) => [r.hex, r]));
   for (const f of aircraft) {
     const v = measure(f);
@@ -283,7 +286,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const altitude = (f: any) => trustedAltitude(f, lastReadings[f.hex], now);
   const speed = (f: any) => trustedSpeed(f, lastReadings[f.hex], now);
   await Promise.all([
-    updateRecords(HIGHEST_KEY, payload.aircraft, altitude, () => ({}), now),
+    // Also drops rows recorded before a category's ceiling applied.
+    updateRecords(HIGHEST_KEY, payload.aircraft, altitude, () => ({}), now, (r) => !(r.value > CATEGORY_CEILING_FT[r.category])),
     updateRecords(FASTEST_KEY, payload.aircraft, speed, (f) => ({ track: typeof f.track === "number" ? Math.round(f.track) : undefined, altitude: altitude(f) ?? undefined }), now),
   ]);
   const readings: Record<string, Reading> = {};

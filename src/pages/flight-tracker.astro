@@ -37,8 +37,9 @@ import DensityMap from "../components/DensityMap.tsx";
         <span id="overheadCount" class="text-sm font-semibold text-base-content/70"></span>
       </div>
       <p class="dash-note">
-        Planes in reach of my antenna right now, furthest first. "—" means the
-        plane didn't send that value, which is common at range.
+        Planes in reach of my antennas right now, furthest first. "—" means the
+        plane didn't send that value, which is common at range. UAT marks planes
+        heard on my second radio, at 978 MHz, which small planes below 18,000 ft use.
         <span id="lastUpdated" class="text-base-content/50"></span>
       </p>
 
@@ -554,6 +555,10 @@ import DensityMap from "../components/DensityMap.tsx";
 
     /* ---------- RENDER LIVE FLIGHTS ---------- */
 
+    // Heard by the second radio. Says which receiver, not that the plane is notable,
+    // so it stays neutral next to the colored flags.
+    const UAT_BADGE = `<span class="px-2 py-0.5 rounded text-xs font-medium border border-base-300 text-base-content/70" title="Heard on 978 MHz UAT, which small planes below 18,000 ft use in the US">UAT</span>`;
+
     function render(flights) {
       const activeFlights = flights
         .filter((f) => !isStale(f))
@@ -591,10 +596,11 @@ import DensityMap from "../components/DensityMap.tsx";
           <tr class="border-b border-base-300 text-base-content">
             <td class="py-2 px-1.5 text-base-content/40"><div class="flex flex-wrap gap-1">
               ${
-                note || dFlag
+                note || dFlag || f.uat
                   ? `
                 ${note ? `<span class="px-2 py-0.5 rounded text-xs font-medium ${note.cls}">${note.label}</span>` : ""}
                 ${dFlag ? `<span class="px-2 py-0.5 rounded text-xs font-medium ${dFlag.cls}">${dFlag.label}</span>` : ""}
+                ${f.uat ? UAT_BADGE : ""}
               `
                   : "—"
               }

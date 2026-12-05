@@ -33,6 +33,7 @@ interface Aircraft {
   squawk?: string;
   emergency?: string;
   trail?: [number, number][];
+  uat?: boolean;
 }
 
 interface Toast {
@@ -260,7 +261,7 @@ export default function FlightMap() {
             const color = flagColor(note?.cls);
             const tooltip = hasAirline ? `${cs} · ${escapeHtml(airline)}` : cs;
             const squawk = `${escapeHtml(f.squawk ?? '—')}${reason ? ` (${escapeHtml(reason)})` : ''}`;
-            const popup = `<b>${cs}</b>${flag ? ` · ${escapeHtml(flag)}` : ''}${hasAirline ? `<br>${escapeHtml(airline)}` : ''}<br>ICAO: ${escapeHtml(hex)}<br>Alt: ${alt} ft<br>Speed: ${escapeHtml(f.gs ?? '—')} kt<br>Track: ${escapeHtml(f.track ?? '—')}°<br>Squawk: ${squawk}`;
+            const popup = `<b>${cs}</b>${flag ? ` · ${escapeHtml(flag)}` : ''}${hasAirline ? `<br>${escapeHtml(airline)}` : ''}<br>ICAO: ${escapeHtml(hex)}<br>Alt: ${alt} ft<br>Speed: ${escapeHtml(f.gs ?? '—')} kt<br>Track: ${escapeHtml(f.track ?? '—')}°<br>Squawk: ${squawk}${f.uat ? '<br>Heard on 978 MHz UAT' : ''}`;
             const iconHtml = planeSvg(f, color, !!reason);
             // Stored trail from ingest, ending at the plane's current position.
             const stored = f.trail?.length ? [...f.trail] : null;

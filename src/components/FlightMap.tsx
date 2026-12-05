@@ -98,6 +98,13 @@ const SHAPES: Record<string, { label: string; rotate: boolean; svg: string }> = 
     rotate: true,
     svg: '<path d="M12 2c.6 0 1 .5 1 1.2V9l8 4.5v2l-8-2.4V18l2.5 1.8V21.5L12 20.6l-3.5.9V19.8L11 18v-4.9l-8 2.4v-2L11 9V3.2C11 2.5 11.4 2 12 2z"/>',
   },
+  // Straight wings, straight tail and a propeller, so a Cessna doesn't pass for a jet.
+  A1: {
+    label: 'Light aircraft',
+    rotate: true,
+    svg: '<path d="M10.4 5.2C10.4 3.8 11.1 3 12 3S13.6 3.8 13.6 5.2V7H20.6a.9.9 0 0 1 .9.9V9.9a.9.9 0 0 1-.9.9H13.6L13 16.8H16.2a.8.8 0 0 1 .8.8V18.8a.8.8 0 0 1-.8.8H7.8a.8.8 0 0 1-.8-.8V17.6a.8.8 0 0 1 .8-.8H11L10.4 10.8H3.4a.9.9 0 0 1-.9-.9V7.9a.9.9 0 0 1 .9-.9H10.4z"/>'
+      + '<rect x="8.6" y="1.5" width="6.8" height="1.3" rx=".65"/>',
+  },
   // Helipad-style H: a rotor silhouette turns to mush at map size.
   A7: {
     label: 'Helicopter',

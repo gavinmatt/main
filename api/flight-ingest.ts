@@ -25,6 +25,10 @@ const MAX_CIVIL_FT = 51_000;
 // Lower ceilings by the size the transponder reports. Light aircraft (under 15,500 lb)
 // top out with the Citation CJ3 at 45,000 ft; helicopters stay far below that.
 const CATEGORY_CEILING_FT: Record<string, number> = { A1: 45_000, A7: 25_000 };
+// Most jets also broadcast the altitude set on the autopilot, in a separate message a bad
+// altitude decode doesn't touch. At cruise the two match; a plane well above it is
+// descending at best, so never at its peak.
+const ABOVE_SELECTED_FT = 2000;
 // Each plane's altitude and speed in the previous post. A record needs two posts in a
 // row that agree, because a bad decode is a one-off spike.
 const LAST_READINGS_KEY = "records:last";
@@ -285,9 +289,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const lastReadings: Record<string, Reading> = JSON.parse((await redis.get(LAST_READINGS_KEY)) ?? "{}");
   const altitude = (f: any) => trustedAltitude(f, lastReadings[f.hex], now);
   const speed = (f: any) => trustedSpeed(f, lastReadings[f.hex], now);
+  const peak = (f: any) => {
+    const alt = altitude(f);
+    const selected = f.nav_altitude_mcp;
+    return alt != null && typeof selected === "number" && selected > 0 && alt > selected + ABOVE_SELECTED_FT ? null : alt;
+  };
   await Promise.all([
     // Also drops rows recorded before a category's ceiling applied.
-    updateRecords(HIGHEST_KEY, payload.aircraft, altitude, () => ({}), now, (r) => !(r.value > CATEGORY_CEILING_FT[r.category])),
+    updateRecords(HIGHEST_KEY, payload.aircraft, peak, () => ({}), now, (r) => !(r.value > CATEGORY_CEILING_FT[r.category])),
     updateRecords(FASTEST_KEY, payload.aircraft, speed, (f) => ({ track: typeof f.track === "number" ? Math.round(f.track) : undefined, altitude: altitude(f) ?? undefined }), now),
   ]);
   const readings: Record<string, Reading> = {};

@@ -227,6 +227,7 @@ export const AIRLINE_NAMES = {
   DOW: "Best Jets International",
   IMJ: "International Jet Management",
   IJM: "International Jet Management",
+  JDI: "Jet Story",
   BGR: "Bridger Aerospace",
   TIV: "Thrive Aviation",
   PBR: "Fast Air",

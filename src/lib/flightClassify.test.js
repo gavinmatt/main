@@ -29,6 +29,7 @@ test("airline codes need a flight number after them", () => {
     IMJ123: "International Jet Management",
     IJM456: "International Jet Management",
     JDI01: "Jet Story",
+    SVW16DB: "Global Jet Luxembourg",
     AB3187: "ABX Air",
     QX2104: "Horizon Air",
     XAA1154: "American Airlines",

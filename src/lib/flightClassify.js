@@ -228,6 +228,7 @@ export const AIRLINE_NAMES = {
   IMJ: "International Jet Management",
   IJM: "International Jet Management",
   JDI: "Jet Story",
+  SVW: "Global Jet Luxembourg",
   BGR: "Bridger Aerospace",
   TIV: "Thrive Aviation",
   PBR: "Fast Air",

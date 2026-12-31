@@ -8,8 +8,11 @@ const NM_TO_M = 1852;
 
 // One hue, dim and see-through for rarely flown cells up to near-white for the busiest,
 // so airways glow over the dark base map.
-const RAMP_FROM = [40, 90, 170, 0.35];
-const RAMP_TO = [215, 235, 255, 0.95];
+const RAMP_FROM = [20, 60, 150, 0.2];
+const RAMP_TO = [235, 245, 255, 1];
+// On a plain log scale half the squares sit between 60% and 90% bright, so airways barely
+// stand out from the traffic around them. Cubing it keeps the glow for the busiest.
+const CONTRAST = 3;
 
 interface Density {
   latStep: number;
@@ -85,7 +88,7 @@ export default function DensityMap() {
               if (north < se.lat || south > nw.lat || east < nw.lng || west > se.lng) continue;
               const a = map.project([north, west], coords.z).subtract(origin);
               const b = map.project([south, east], coords.z).subtract(origin);
-              ctx.fillStyle = rampColor(logMax ? Math.log1p(n) / logMax : 0);
+              ctx.fillStyle = rampColor(logMax ? (Math.log1p(n) / logMax) ** CONTRAST : 0);
               // Rounded out by a pixel so neighbouring cells don't leave hairline gaps.
               ctx.fillRect(Math.floor(a.x), Math.floor(a.y), Math.ceil(b.x - a.x) + 1, Math.ceil(b.y - a.y) + 1);
             }
